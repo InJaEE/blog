@@ -25,7 +25,7 @@ pnpm dev
 
 ## GitHub Pages
 
-push와 PR에서는 pnpm으로 의존성을 설치하고 타입 검사 및 정적 빌드만 수행합니다. 공개 배포는 개발이 마무리된 뒤 마지막 단계에서 연결합니다. 현재 workflow에는 배포 작업이 없습니다. 저장소의 공개 범위는 유지합니다.
+push와 PR에서 빌드와 SEO 검사를 수행합니다. main에 push하거나 workflow를 수동 실행하면 검사 통과 후 site/dist를 GitHub Pages에 배포합니다. 저장소는 공개입니다. 공개 주소는 https://injaee.github.io/blog/ 입니다.
 
 현재 준비된 기능은 MDX 글, 태그 탐색, 반응형 화면, 목차, [SEO 메타데이터, 사이트맵, RSS](docs/seo.md)입니다. 다크 모드 전환과 테마 저장을 지원하며, 사이트 내 검색·성능 측정은 후속 작업입니다. 예시 글은 실제 경력이나 측정 결과를 주장하지 않는 시작 문서입니다.
 

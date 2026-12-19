@@ -42,7 +42,7 @@ Astro content collections와 스키마로 글 메타데이터를 검증하며 `d
 - `docs/decisions/`: 기술 선택과 트레이드오프 기록
 - `notes/`, `sources/`, `versions/`: 배포에서 제외할 작업 자료
 
-초안은 발행 콘텐츠 경로 밖에 둡니다. GitHub Actions는 현재 pnpm 설치·타입 검사·정적 빌드만 수행합니다. 배포는 개발 완료 후 마지막에 연결하며, 그때 `site/`의 정적 빌드 산출물만 배포합니다.
+초안은 발행 콘텐츠 경로 밖에 둡니다. GitHub Actions는 pnpm 설치·타입 검사·정적 빌드·SEO 검사를 수행합니다. main push 또는 수동 실행에서 검사 통과 후 `site/dist`만 GitHub Pages로 배포합니다.
 
 ## 구현 순서
 
@@ -57,11 +57,11 @@ Astro content collections와 스키마로 글 메타데이터를 검증하며 `d
 
 현재 저장소 이름에 따른 basePath는 `/blog`입니다. 저장소 이름이나 도메인 결정 후 링크·정적 자산·canonical·RSS 경로를 한 곳의 설정에서 생성합니다. 하위 경로와 루트 경로를 모두 검증합니다.
 
-저장소는 현재 비공개입니다. 저장소 이름은 `blog`로 변경했으며 공개 범위는 유지합니다. 배포 사이트에 포함할 콘텐츠만 공개 산출물에 넣습니다.
+저장소는 공개입니다. GitHub Pages 주소는 https://injaee.github.io/blog/ 입니다. 배포 사이트에 포함할 콘텐츠만 공개 산출물에 넣습니다.
 
 ## 근거와 구현 상태
 
 - https://docs.astro.build/en/concepts/islands/
 - https://docs.astro.build/en/guides/deploy/github/
 
-기본 페이지, MDX 스키마, 태그 경로, 반응형 CSS, 404와 pnpm 기반 CI workflow를 구현했습니다. 저장소 이름은 `blog`로 변경했으며 자동 공개 배포는 수행하지 않았습니다. 이 문서의 성능 수치는 후속 측정 목표입니다.
+기본 페이지, MDX 스키마, 태그 경로, 반응형 CSS, 404와 pnpm 기반 CI workflow를 구현했습니다. 저장소 이름은 `blog`로 변경했으며 GitHub Actions를 통한 Pages 배포를 연결했습니다. 이 문서의 성능 수치는 후속 측정 목표입니다.
