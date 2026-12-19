@@ -17,7 +17,7 @@ export const author = {
 
 export const titles = {
   home: site.name,
-  resume: '프론트엔드 개발자 백인재 이력서',
+  resume: 'InJaEE',
   articles: '개발 글 목록',
   tags: '주제별 글 목록',
 };
