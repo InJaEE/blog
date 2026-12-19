@@ -7,9 +7,9 @@ import naverZLogo from '../assets/companies/naver-z.jpg';
 import wonderwallLogo from '../assets/companies/wonderwall.jpg';
 
 const careers = [
-  { company: 'NAVER Corp', logo: naverLogo, start: '2024-07', end: null, role: 'Web Frontend Engineer', url: 'https://www.linkedin.com/company/16783/' },
-  { company: 'Naver Z (ZEPETO)', logo: naverZLogo, start: '2022-10', end: '2024-06', role: 'Web Frontend Engineer', url: 'https://www.linkedin.com/company/72317558/' },
-  { company: '원더월 Wonderwall', logo: wonderwallLogo, start: '2021-05', end: '2022-10', role: 'Frontend Developer', url: 'https://www.linkedin.com/company/35943361/' },
+  { company: 'NAVER Corp', logo: naverLogo, start: '2024-07', end: null, role: 'Web Frontend Engineer' },
+  { company: 'Naver Z (ZEPETO)', logo: naverZLogo, start: '2022-10', end: '2024-06', role: 'Web Frontend Engineer' },
+  { company: '원더월 Wonderwall', logo: wonderwallLogo, start: '2021-05', end: '2022-10', role: 'Frontend Developer' },
 ];
 ---
 <Base title={titles.resume} profile description="백인재의 NAVER Corp, Naver Z, 원더월 프론트엔드 개발 경력과 업무 자동화, 확장 가능한 소프트웨어에 대한 관심을 소개합니다.">
@@ -35,7 +35,7 @@ const careers = [
           <div class="career-detail">
             <Image class="company-logo" src={career.logo} width={32} height={32} alt="" loading="lazy" />
             <div class="career-copy">
-              <h3><a href={career.url}>{career.company}</a></h3>
+              <h3>{career.company}</h3>
               <p class="career-role">{career.role}</p>
             </div>
           </div>
@@ -62,7 +62,6 @@ const careers = [
   .company-logo { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; border-radius: 6px; margin-top: 2px; }
   .career-detail h3 { font-size: 18px; font-weight: 600; }
   .career-role { margin-top: 5px; font-size: 14px; }
-  .career-detail h3 a { text-decoration: none; }
   @media (max-width: 600px) {
     .resume-intro { margin-bottom: 40px; }
     .career { grid-template-columns: 1fr; gap: 8px; padding-left: 24px; }
