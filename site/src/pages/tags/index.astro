@@ -1,0 +1,8 @@
+---
+import { titles } from '../../lib/seo';
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, href } from '../../lib/content';
+const posts = await publishedPosts();
+const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
+---
+<Base title={titles.tags} description="백인재의 개발 블로그에서 주제별 글과 발행 편수를 확인하세요." collection noindex={!tags.length}><h1 class="sr-only">주제별 기록</h1><div class="tags">{tags.map(tag => <a href={href(`tags/${tag}/`)}>#{tag} <small>{posts.filter(p => p.data.tags.includes(tag)).length}</small></a>)}</div></Base>

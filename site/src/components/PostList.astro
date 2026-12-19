@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href, dateLabel } from '../lib/content';
+interface Props { posts: CollectionEntry<'posts'>[]; heading?: 'h2' | 'h3'; }
+const { posts, heading: Heading = 'h3' } = Astro.props;
+---
+{posts.length ? <ol class="posts">{posts.map((post) => <li>
+  <div class="post-summary">
+    <Heading><a href={href(`posts/${post.id}/`)}>{post.data.title}</a></Heading>
+    <p class="meta"><time datetime={post.data.date.toISOString()}>{dateLabel(post.data.date)}</time></p>
+    <p>{post.data.description}</p>
+    <div class="post-topics">{post.data.tags.map(tag => <a href={href(`tags/${tag}/`)}>#{tag}</a>)}</div>
+  </div>
+</li>)}</ol> : <p class="empty-state">아직 발행된 글이 없습니다.</p>}

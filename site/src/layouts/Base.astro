@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/noto-sans-kr';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Seo from '../components/Seo.astro';
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof Seo>;
+---
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+  <script is:inline>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme : 'dark';
+    })();
+  </script>
+  <Seo {...Astro.props} />
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <SiteHeader />
+  <main id="main"><slot /></main>
+  <footer><SocialLinks /></footer>
+</body></html>

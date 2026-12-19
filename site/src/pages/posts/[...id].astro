@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { publishedPosts, href, dateLabel } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await publishedPosts()).map(post => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const related = (await publishedPosts()).filter(other => other.id !== post.id && other.data.tags.some(tag => post.data.tags.includes(tag))).slice(0, 3);
+---
+<Base article={post.data} title={post.data.title} description={post.data.description}>
+  <article class="article"><a class="back" href={href('articles/')}>모든 기록</a><header class="article-header"><p class="meta"><time datetime={post.data.date.toISOString()}>{dateLabel(post.data.date)}</time> · <a rel="author" href={href('resume/')}>백인재</a>{post.data.updated && <> · 수정 <time datetime={post.data.updated.toISOString()}>{dateLabel(post.data.updated)}</time></>}</p><h1>{post.data.title}</h1><p class="lead">{post.data.description}</p><div class="tags">{post.data.tags.map(tag => <a href={href(`tags/${tag}/`)}>#{tag}</a>)}</div></header>
+  {headings.length > 0 && <details class="toc" open><summary>이 글의 순서</summary><ul>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
+  <div class="prose"><Content /></div>
+  {related.length > 0 && <section aria-labelledby="related"><div class="section-heading"><h2 id="related">함께 읽을 기록</h2></div><PostList posts={related} /></section>}
+  <div class="article-end"><a href={href('articles/')}>글 목록으로</a></div></article>
+</Base>

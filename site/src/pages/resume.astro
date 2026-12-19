@@ -1,0 +1,72 @@
+---
+import { titles } from '../lib/seo';
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import naverLogo from '../assets/companies/naver.jpg';
+import naverZLogo from '../assets/companies/naver-z.jpg';
+import wonderwallLogo from '../assets/companies/wonderwall.jpg';
+
+const careers = [
+  { company: 'NAVER Corp', logo: naverLogo, start: '2024-07', end: null, role: 'Web Frontend Engineer', url: 'https://www.linkedin.com/company/16783/' },
+  { company: 'Naver Z (ZEPETO)', logo: naverZLogo, start: '2022-10', end: '2024-06', role: 'Web Frontend Engineer', url: 'https://www.linkedin.com/company/72317558/' },
+  { company: '원더월 Wonderwall', logo: wonderwallLogo, start: '2021-05', end: '2022-10', role: 'Frontend Developer', url: 'https://www.linkedin.com/company/35943361/' },
+];
+---
+<Base title={titles.resume} profile description="백인재의 NAVER Corp, Naver Z, 원더월 프론트엔드 개발 경력과 업무 자동화, 확장 가능한 소프트웨어에 대한 관심을 소개합니다.">
+  <h1 class="sr-only">백인재 이력서</h1>
+  <div class="prose resume-intro">
+    <ul>
+      <li>스스로 문제를 제기하고 개선하는 등 주도적인 업무 환경에 익숙하며, 이를 좋아합니다.</li>
+      <li>효율적인 업무를 위한 자동화와 프로세스 개선에 관심이 많습니다.</li>
+      <li>단기적인 속도보다 변경에 유연하고 확장 가능한 소프트웨어를 지향합니다.</li>
+      <li>개발 생태계에 꾸준히 관심을 갖고, 팀 내에서 공유하고 이야기하는 것을 좋아합니다.</li>
+    </ul>
+  </div>
+  <section aria-labelledby="career-heading">
+    <h2 id="career-heading">Career</h2>
+    <ol class="careers" aria-label="최신순 경력">
+      {careers.map(career => (
+        <li class="career">
+          <p class="career-period">
+            <time datetime={career.start}>{career.start.replace('-', '.')}</time>
+            <span aria-hidden="true"> — </span><span class="sr-only">부터 </span>
+            {career.end ? <><time datetime={career.end}>{career.end.replace('-', '.')}</time><span class="sr-only">까지</span></> : <span>Present</span>}
+          </p>
+          <div class="career-detail">
+            <Image class="company-logo" src={career.logo} width={32} height={32} alt="" loading="lazy" />
+            <div class="career-copy">
+              <h3><a href={career.url}>{career.company}</a></h3>
+              <p class="career-role">{career.role}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .resume-intro { margin-bottom: 56px; font-size: 14px; line-height: 1.95; color: var(--muted); }
+  .resume-intro ul { margin: 0; padding-left: 20px; }
+  .resume-intro li { padding-left: 5px; }
+  .resume-intro li + li { margin-top: 15px; }
+  .resume-intro li::marker { color: var(--line); }
+  .careers { position: relative; list-style: none; margin: 26px 0 0; padding: 0; }
+  .careers::before { content: ""; position: absolute; left: 3px; top: 12px; bottom: 34px; width: 1px; background: var(--line); }
+  .career { position: relative; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 24px 0 28px 26px; }
+  .career::before { content: ""; position: absolute; left: 0; top: 34px; width: 7px; height: 7px; border: 2px solid var(--paper); outline: 1px solid var(--line); border-radius: 50%; background: var(--muted); }
+  .career:first-child::before { background: var(--accent); outline-color: var(--accent); }
+  .career-period { padding-top: 4px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .career-detail { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .career-copy { min-width: 0; }
+  .company-logo { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; border-radius: 6px; margin-top: 2px; }
+  .career-detail h3 { font-size: 18px; font-weight: 600; }
+  .career-role { margin-top: 5px; font-size: 14px; }
+  .career-detail h3 a { text-decoration: none; }
+  @media (max-width: 600px) {
+    .resume-intro { margin-bottom: 40px; }
+    .career { grid-template-columns: 1fr; gap: 8px; padding-left: 24px; }
+    .career::before { top: 33px; }
+    .career-period { padding-top: 0; }
+  }
+</style>

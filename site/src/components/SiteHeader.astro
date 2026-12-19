@@ -1,0 +1,24 @@
+---
+import { site } from '../lib/site';
+import { href } from '../lib/content';
+import ThemeToggle from './ThemeToggle.astro';
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+function isCurrent(path: string) {
+  const target = href(path).replace(/\/$/, '');
+  if (path === 'articles/') {
+    return ['articles/', 'posts/', 'tags/'].some(section => {
+      const sectionPath = href(section).replace(/\/$/, '');
+      return currentPath === sectionPath || currentPath.startsWith(`${sectionPath}/`);
+    });
+  }
+  return currentPath === target;
+}
+---
+<header class="header">
+  <nav aria-label="주 메뉴">{site.navigation.map(item => item.enabled ? <a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a> : <span aria-disabled="true">{item.label}</span>)}</nav>
+  <ThemeToggle />
+</header>
+
+<style>
+  nav span[aria-disabled="true"] { padding: 4px 0; color: var(--muted); opacity: .45; cursor: default; user-select: none; }
+</style>
